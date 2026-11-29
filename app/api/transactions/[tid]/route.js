@@ -9,7 +9,7 @@ export async function DELETE(request, context) {
     await connection();
 
     // Get transaction ID from params
-    const { tid } = context.params;
+    const { tid } = await context.params;
 
     // Fetch the transaction details before deleting
     const transaction = await Transaction.findById(tid);
