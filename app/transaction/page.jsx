@@ -379,30 +379,6 @@ const PageContent = () => {
                       <th className="px-4 py-2 border border-gray-600 text-sm text-center">
                         Sr. No.
                       </th>
-                      <th className="px-4 py-2 border border-gray-600 text-sm text-center">
-                        Check
-                        <div className="mt-1">
-                          <input
-                            type="checkbox"
-                            checked={selectAllCheck}
-                            onChange={(e) => handleCheckAll(e.target.checked)}
-                            className="mr-1"
-                          />
-                          <span className="text-xs">All</span>
-                        </div>
-                      </th>
-                      <th className="px-4 py-2 border border-gray-600 text-sm text-center">
-                        Re Check
-                        <div className="mt-1">
-                          <input
-                            type="checkbox"
-                            checked={selectAllReCheck}
-                            onChange={(e) => handleReCheckAll(e.target.checked)}
-                            className="mr-1"
-                          />
-                          <span className="text-xs">All</span>
-                        </div>
-                      </th>
                       <th
                         className="px-4 py-2 border border-gray-600 cursor-pointer hover:underline"
                         onClick={() =>
@@ -434,19 +410,6 @@ const PageContent = () => {
                         }
                       >
                         BK
-                      </th>
-                      <th
-                        className="px-4 py-2 border border-gray-600 cursor-pointer hover:underline"
-                        onClick={() =>
-                          setSortLabel((prev) =>
-                            prev === "created_by" ? "-created_by" : "created_by"
-                          )
-                        }
-                      >
-                        Created By
-                      </th>
-                      <th className="px-4 py-2 border border-gray-600 text-sm text-center">
-                        Group
                       </th>
                       <th
                         className="px-4 py-2 border border-gray-600 cursor-pointer hover:underline"
@@ -486,6 +449,43 @@ const PageContent = () => {
                       >
                         Created On
                       </th>
+                      <th className="px-4 py-2 border border-gray-600 text-sm text-center">
+                        Check
+                        <div className="mt-1">
+                          <input
+                            type="checkbox"
+                            checked={selectAllCheck}
+                            onChange={(e) => handleCheckAll(e.target.checked)}
+                            className="mr-1"
+                          />
+                          <span className="text-xs">All</span>
+                        </div>
+                      </th>
+                      <th className="px-4 py-2 border border-gray-600 text-sm text-center">
+                        Re Check
+                        <div className="mt-1">
+                          <input
+                            type="checkbox"
+                            checked={selectAllReCheck}
+                            onChange={(e) => handleReCheckAll(e.target.checked)}
+                            className="mr-1"
+                          />
+                          <span className="text-xs">All</span>
+                        </div>
+                      </th>
+                      <th
+                        className="px-4 py-2 border border-gray-600 cursor-pointer hover:underline"
+                        onClick={() =>
+                          setSortLabel((prev) =>
+                            prev === "created_by" ? "-created_by" : "created_by"
+                          )
+                        }
+                      >
+                        Created By
+                      </th>
+                      <th className="px-4 py-2 border border-gray-600 text-sm text-center">
+                        Group
+                      </th>
                       {/* <th className="px-4 py-2 border border-gray-600 text-sm text-center">
                         ACTIONS
                       </th> */}
@@ -516,33 +516,6 @@ const PageContent = () => {
                             {rowIndex + 1 + (page - 1) * itemsPerPage}
                           </td>
 
-                          <td className="px-4 py-2 border border-gray-600 text-center">
-                            <input
-                              type="checkbox"
-                              checked={row.check}
-                              onChange={async (e) => {
-                                await handleStatusChange(
-                                  row._id,
-                                  "check",
-                                  e.target.checked
-                                );
-                              }}
-                            />
-                          </td>
-                          <td className="px-4 py-2 border border-gray-600 text-center">
-                            <input
-                              type="checkbox"
-                              checked={row.re_check}
-                              disabled={!row.check}
-                              onChange={async (e) => {
-                                await handleStatusChange(
-                                  row._id,
-                                  "re_check",
-                                  e.target.checked
-                                );
-                              }}
-                            />
-                          </td>
                           <td
                             className="px-4 py-2 border border-gray-600"
                             title={row.username}
@@ -554,12 +527,6 @@ const PageContent = () => {
                           </td>
                           <td className="px-4 py-2 border border-gray-600">
                             {row.bank_name}
-                          </td>
-                          <td className="px-4 py-2 border border-gray-600">
-                            {row.created_by}
-                          </td>
-                          <td className="px-4 py-2 border border-gray-600">
-                            {row.group}
                           </td>
                           <td className="px-4 py-2 border border-gray-600">
                             {isBankEnabled
@@ -601,6 +568,39 @@ const PageContent = () => {
                               hour: "2-digit",
                               minute: "2-digit",
                             }).format(new Date(row.createdAt))}
+                          </td>
+                          <td className="px-4 py-2 border border-gray-600 text-center">
+                            <input
+                              type="checkbox"
+                              checked={row.check}
+                              onChange={async (e) => {
+                                await handleStatusChange(
+                                  row._id,
+                                  "check",
+                                  e.target.checked
+                                );
+                              }}
+                            />
+                          </td>
+                          <td className="px-4 py-2 border border-gray-600 text-center">
+                            <input
+                              type="checkbox"
+                              checked={row.re_check}
+                              disabled={!row.check}
+                              onChange={async (e) => {
+                                await handleStatusChange(
+                                  row._id,
+                                  "re_check",
+                                  e.target.checked
+                                );
+                              }}
+                            />
+                          </td>
+                          <td className="px-4 py-2 border border-gray-600">
+                            {row.created_by}
+                          </td>
+                          <td className="px-4 py-2 border border-gray-600">
+                            {row.group}
                           </td>
                           {/* <td className="px-4 py-2 border border-gray-600 text-center">
                             <button
