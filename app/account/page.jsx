@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState, Suspense } from "react";
+import React, { useEffect, useState, useCallback, Suspense } from "react";
 import AddBankForm from "@/components/AddBankForm";
 import Navbar from "@/components/Navbar";
 import axios from "axios";
@@ -58,7 +58,7 @@ const PageContent = () => {
 
   const itemsPerPage = 20;
 
-  const fetchBankData = async () => {
+  const fetchBankData = useCallback(async () => {
     if (!user) return;
     setLoading(true);
     try {
@@ -67,13 +67,13 @@ const PageContent = () => {
           search || searchParams.get("search") || ""
         }&page=${page}&limit=${itemsPerPage}&group=${user.group}`
       );
-      setData(responseData?.data);
-      setTotalData(responseData?.totalData);
+      setData(responseData?.data || []);
+      setTotalData(responseData?.totalData || 0);
     } catch (error) {
       console.error("Error fetching bank data:", error);
     }
     setLoading(false);
-  };
+  }, [search, page, user, searchParams]);
 
   const handleDelete = async (id) => {
     if (confirm("Are you sure you want to delete this BK ac?")) {
@@ -101,7 +101,7 @@ const PageContent = () => {
 
   useEffect(() => {
     fetchBankData();
-  }, [search, page]);
+  }, [fetchBankData]);
 
   const computedTotalPages = Math.ceil(totalData / itemsPerPage);
   const currentRows = data.slice(
