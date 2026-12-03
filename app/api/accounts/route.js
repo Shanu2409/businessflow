@@ -7,7 +7,12 @@ export async function POST(request) {
   try {
     await connection();
 
-    const { username, password, group } = await request.json();
+    const body = await request.json();
+    const username =
+      typeof body.username === "string" ? body.username.trim() : body.username;
+    const password =
+      typeof body.password === "string" ? body.password.trim() : body.password;
+    const { group } = body;
 
     // Validate that group is provided
     if (!group) {
