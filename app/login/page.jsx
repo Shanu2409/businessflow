@@ -48,7 +48,11 @@ const Page = () => {
         "Login failed:",
         error.response ? error.response.data : error.message
       );
-      toast.error("Something went wrong");
+      toast.error(
+        error.response && error.response.status === 400
+          ? "Invalid username or password"
+          : "Something went wrong"
+      );
     }
 
     setLoading(false);

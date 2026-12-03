@@ -47,7 +47,9 @@ export async function PUT(request, context) {
       );
     }
 
-    const { password } = await request.json();
+    const body = await request.json();
+    const password =
+      typeof body.password === "string" ? body.password.trim() : body.password;
 
     // Fetch all banks for this group
     const allBanks = await Bank.distinct("bank_name", { group });
