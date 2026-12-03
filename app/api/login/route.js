@@ -18,14 +18,13 @@ export async function POST(request) {
     });
 
     if (!user && typeof username === "string" && typeof password === "string") {
-      const trimmedUsername = username.trim();
-      const trimmedPassword = password.trim();
-      if (trimmedUsername !== username || trimmedPassword !== password) {
-        user = await Account.findOne({
-          username: trimmedUsername,
-          password: trimmedPassword,
-        });
-      }
+      // Stored values may have stray leading/trailing spaces, so match them
+      // ignoring surrounding whitespace.
+      const esc = (v) => v.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      user = await Account.findOne({
+        username: { $regex: `^\\s*${esc(username)}\\s*$`, $options: "i" },
+        password: { $regex: `^\\s*${esc(password)}\\s*$` },
+      });
     }
 
     if (!user) {
